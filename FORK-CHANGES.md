@@ -76,8 +76,11 @@ Chromium only grants `webRequestBlocking` to MV3 extensions that are:
 - loaded while the browser is launched with
   `--allowlisted-extension-id=<extension-id>`.
 
-A normal "Load unpacked" install is not enough for network blocking. The
-extension UI may load, but filtering will not be active.
+A normal "Load unpacked" install is not enough for the engine's own network
+filtering. Since 1.76.6 the extension detects this and enables a
+`declarativeNetRequest` fallback built from the default filter lists, so a
+sideloaded CRX still blocks common ads and trackers. Full filtering (dynamic
+rules, scriptlets, cosmetic filters) still requires one of the installs above.
 
 ## Known limitations
 

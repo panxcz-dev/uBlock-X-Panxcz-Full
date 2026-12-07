@@ -114,9 +114,13 @@ The CRX gets its stable extension ID from the repository secret
 `CRX3_PRIVATE_KEY`. See [`docs/build-crx-ci.md`](docs/build-crx-ci.md) for how
 to generate the key, configure the workflow and derive the ID.
 
-> **Do not drag-and-drop the CRX onto `chrome://extensions`.** That is not a
-> policy install and Chrome will not grant `webRequestBlocking`. A ready-to-use
-> policy file is in [`docs/policy/ExtensionInstallForcelist.json`](docs/policy/ExtensionInstallForcelist.json).
+> **Drag-and-dropped CRX installs are supported with reduced filtering.** Chrome
+> does not grant `webRequestBlocking` outside a policy install, so the
+> extension automatically enables a `declarativeNetRequest` fallback built from
+> the default filter lists (see [`docs/build-crx-ci.md`](docs/build-crx-ci.md)).
+> Network ads and trackers are blocked, but dynamic rules, scriptlets and
+> cosmetic filtering need the policy install. A ready-to-use policy file is in
+> [`docs/policy/ExtensionInstallForcelist.json`](docs/policy/ExtensionInstallForcelist.json).
 
 ### Option 3: local policy install (Linux)
 

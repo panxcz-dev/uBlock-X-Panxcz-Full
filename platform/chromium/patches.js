@@ -147,6 +147,45 @@ function tryEnableUserScripts() {
 	}
 }
 
+globalThis.__ubo_dnrFallback = false;
+
+// Rulesets declared in the manifest as disabled. They are only enabled when
+// webRequestBlocking is unavailable, so the extension still blocks network
+// requests on sideloaded installs. Order/contents must match
+// tools/make-chromium-dnr.py.
+globalThis.__ubo_dnrRulesetIds = [
+	"ublock-filters",
+	"easylist",
+	"easyprivacy",
+	"pgl",
+	"ublock-badware",
+	"urlhaus-full",
+];
+
+globalThis.__ubo_enableDnrFallback = async () => {
+	if (globalThis.__ubo_dnrFallback) return true;
+	const dnr = chrome.declarativeNetRequest;
+	if (!dnr || typeof dnr.updateEnabledRulesets !== "function") return false;
+	try {
+		const available = await dnr.getAvailableStaticRuleCount().catch(() => -1);
+		await dnr.updateEnabledRulesets({
+			enableRulesetIds: globalThis.__ubo_dnrRulesetIds,
+		});
+		globalThis.__ubo_dnrFallback = true;
+		globalThis.__ubo_dnrAvailableRules = available;
+		console.log(
+			"[uBlock X Panxcz] DNR fallback enabled",
+			globalThis.__ubo_dnrRulesetIds,
+			"available static rule budget:",
+			available
+		);
+		return true;
+	} catch (e) {
+		console.error("[uBlock X Panxcz] DNR fallback failed:", e);
+		return false;
+	}
+};
+
 globalThis.__ubo_preinit = async () => {
 	await getSelfPromise;
 
@@ -168,6 +207,14 @@ globalThis.__ubo_preinit = async () => {
 		} catch {
 			globalThis.__ubo_canBlock = false;
 		}
+	}
+
+	// webRequestBlocking is not granted (sideloaded install): fall back to
+	// declarativeNetRequest so network blocking still works. Static rulesets
+	// are enforced by the browser itself, so no service worker is needed for
+	// the actual blocking decisions.
+	if ( globalThis.__ubo_canBlock === false ) {
+		await globalThis.__ubo_enableDnrFallback();
 	}
 
 	// Don't block startup forever on userScripts. Network and cosmetic

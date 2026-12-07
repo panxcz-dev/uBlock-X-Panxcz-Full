@@ -275,6 +275,20 @@ body.needUserScripts #userScriptsWarning {
 body.needBlocking #blockingDisabledWarning {
     display: flex;
     }
+#dnrFallbackNotice {
+    align-items: center;
+    background-color: #f9a825;
+    color: #000;
+    display: none;
+    font-size: var(--font-size-smaller);
+    padding: var(--popup-gap-thin);
+    }
+body.dnrFallback #dnrFallbackNotice {
+    display: flex;
+    }
+body.dnrFallback #blockingDisabledWarning {
+    display: none;
+    }
 
 #moreOrLess {
     column-gap: 0;

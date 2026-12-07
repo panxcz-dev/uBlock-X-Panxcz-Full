@@ -106,15 +106,28 @@ signing.
 ## Troubleshooting: the CRX was drag-and-dropped
 
 Dragging a CRX onto `chrome://extensions` is **not** a policy install. Chrome
-treats it as a sideloaded extension, so:
+treats it as a sideloaded extension, so `webRequestBlocking` is not granted and
+the classic `webRequest`-based blocking path is unavailable.
 
-- `webRequestBlocking` is not granted, and the network filter never blocks.
-- `userScripts` is not configured, so the engine stalls in `__ubo_preinit` and
-  the toolbar badge stays on an orange `!`.
-- Chrome may reject the package with `CRX_REQUIRED_PROOF_MISSING`, because a
-  third-party CRX needs a policy location.
+Since 1.76.6 this fork ships a **declarativeNetRequest fallback** for that case:
+the default filter lists are compiled into static DNR rulesets at build time
+(`tools/make-dnr-rulesets.sh`), declared disabled in the manifest, and enabled
+at runtime by `platform/chromium/patches.js` when `webRequestBlocking` is
+missing. The popup then shows a yellow
+"Network blocking is active via declarativeNetRequest fallback" banner.
 
-Install through policy instead. A ready-to-use file is provided at
+What the fallback gives you:
+
+- Network-level blocking of ads/trackers from the six default lists
+  (~19,000 rules), enforced by the browser itself without the service worker.
+
+What it cannot do (that needs `webRequestBlocking`):
+
+- dynamic per-site filtering rules and firewall toggles from the popup,
+- scriptlets and cosmetic filtering driven by the engine,
+- header-based filters, redirects and logger details.
+
+For full filtering install through policy. A ready-to-use file is provided at
 [`docs/policy/ExtensionInstallForcelist.json`](policy/ExtensionInstallForcelist.json):
 
 ```sh

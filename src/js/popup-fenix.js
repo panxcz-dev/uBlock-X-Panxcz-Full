@@ -681,7 +681,10 @@ const renderPopup = function() {
         popupData.hasUserScripts !== true
     );
     dom.cl.toggle(dom.body, 'needBlocking',
-        popupData.canBlock === false
+        popupData.canBlock === false && popupData.dnrFallback !== true
+    );
+    dom.cl.toggle(dom.body, 'dnrFallback',
+        popupData.dnrFallback === true
     );
 
     dom.cl.toggle(dom.html, 'colorBlind', popupData.colorBlindFriendly === true);

@@ -6,3 +6,6 @@ node_modules/
 /dist/local-policy/
 /tmp/
 .DS_Store
+/dist/dnr-bundle/
+/dist/dnr-rulesets/
+/dist/mv3-data/

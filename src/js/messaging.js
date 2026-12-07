@@ -377,6 +377,7 @@ const popupDataFromTabId = function(tabId, tabTitle) {
         hasUnprocessedRequest: vAPI.net && vAPI.net.hasUnprocessedRequest(tabId),
 		hasUserScripts: globalThis.__ubo_hasUserScripts,
 		canBlock: globalThis.__ubo_canBlock,
+		dnrFallback: globalThis.__ubo_dnrFallback,
 		installType: globalThis.__ubo_installType,
     };
 
