@@ -102,3 +102,39 @@ signing.
   never uploaded as an artifact.
 - The key is passed to `crx3` through a file path, not the command line.
 - Rotating the key changes the extension ID. Users must then reinstall.
+
+## Troubleshooting: the CRX was drag-and-dropped
+
+Dragging a CRX onto `chrome://extensions` is **not** a policy install. Chrome
+treats it as a sideloaded extension, so:
+
+- `webRequestBlocking` is not granted, and the network filter never blocks.
+- `userScripts` is not configured, so the engine stalls in `__ubo_preinit` and
+  the toolbar badge stays on an orange `!`.
+- Chrome may reject the package with `CRX_REQUIRED_PROOF_MISSING`, because a
+  third-party CRX needs a policy location.
+
+Install through policy instead. A ready-to-use file is provided at
+[`docs/policy/ExtensionInstallForcelist.json`](policy/ExtensionInstallForcelist.json):
+
+```sh
+sudo install -Dm644 docs/policy/ExtensionInstallForcelist.json \
+  /etc/chromium/policies/managed/ubo-panxcz.json
+# Google Chrome:
+# sudo install -Dm644 docs/policy/ExtensionInstallForcelist.json \
+#   /etc/opt/chrome/policies/managed/ubo-panxcz.json
+```
+
+Then fully restart the browser and check `chrome://policy` for
+`ExtensionInstallForcelist`. After the extension appears, open its details page
+and enable **Allow User Scripts**. Blocking starts immediately after that.
+
+Diagnostics, from the extension's service worker console:
+
+```js
+chrome.management.getSelf().then(i => console.log('installType:', i.installType));
+chrome.permissions.contains({ permissions: ['webRequestBlocking'] })
+  .then(b => console.log('webRequestBlocking:', b));
+```
+
+`installType` must be `admin` and `webRequestBlocking` must be `true`.
