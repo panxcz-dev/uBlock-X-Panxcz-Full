@@ -94,7 +94,27 @@ make chromium
    The flag must be present on every launch.
 5. Open the extension details page and enable **Allow User Scripts**.
 
-### Option 2: local policy install (Linux)
+### Option 2: signed CRX release
+
+Every release published by [`.github/workflows/build-crx.yml`](.github/workflows/build-crx.yml)
+contains a signed `uBlock-X-Panxcz.crx`, `update.xml`, a ready-to-install
+`ExtensionInstallForcelist.json`, and the unpacked ZIP.
+
+```sh
+gh release download --repo panxcz-dev/uBlock-X-Panxcz-Full \
+  --pattern ExtensionInstallForcelist.json
+sudo install -Dm644 ExtensionInstallForcelist.json \
+  /etc/chromium/policies/managed/ubo-panxcz.json
+```
+
+On Google Chrome use `/etc/opt/chrome/policies/managed/`. Then restart the
+browser and enable **Allow User Scripts**.
+
+The CRX gets its stable extension ID from the repository secret
+`CRX3_PRIVATE_KEY`. See [`docs/build-crx-ci.md`](docs/build-crx-ci.md) for how
+to generate the key, configure the workflow and derive the ID.
+
+### Option 3: local policy install (Linux)
 
 The repository includes a local policy packer that builds the extension,
 generates a signing key, signs a CRX, and writes an `ExtensionInstallForcelist`

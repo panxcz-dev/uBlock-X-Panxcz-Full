@@ -40,6 +40,27 @@ r58Playz/uBlock-mv3 full-engine Manifest V3 port and upstream uBlock Origin.
   `uBlock X Panxcz <version>` so the built manifest carries the fork name and
   the real upstream version.
 
+### CI / release pipeline
+
+- Added `.github/workflows/build-crx.yml` (tag `v*` or manual run): pulls
+  uAssets, runs `make chromium`, signs a CRX3 package with `npx crx3@1.1.3`
+  using the `CRX3_PRIVATE_KEY` secret, writes `update.xml` and an
+  `ExtensionInstallForcelist` policy snippet, packs the unpacked ZIP, and
+  publishes all of it plus `SHA256SUMS.txt` as a GitHub release.
+  - The extension ID is derived from the signing key on the runner, and checked
+    against the optional `CRX3_ID` repository variable to avoid silently
+    shipping under a new ID.
+  - The `update_url` in the packaged manifest defaults to
+    `https://github.com/panxcz-dev/uBlock-X-Panxcz-Full/releases/latest/download/update.xml`
+    and can be overridden with the `PAGES_URL` repository variable.
+  - Without `CRX3_PRIVATE_KEY`, the workflow still publishes the unpacked ZIP.
+- Removed the inherited `gh-pages.yml` and `main.yml` workflows, which pointed
+  at the upstream Pages deployment and released MV2/Firefox packages. This fork
+  publishes everything through `build-crx.yml` instead.
+- Added `docs/build-crx-ci.md` describing secrets, variables, ID derivation and
+  version bumping.
+
+
 ## What this port is
 
 This is **not** a rewrite of uBlock Origin on top of `declarativeNetRequest`.
