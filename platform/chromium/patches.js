@@ -57,6 +57,13 @@ chrome.tabs.executeScript = (id, details, cb) => {
 			.executeScript({ target, files: [details.file], injectImmediately })
 			.then(callback, failed);
 	} else if (details.code && typeof details.code === "string") {
+		if (globalThis.__ubo_hasUserScripts !== true) {
+			// userScripts is not enabled yet; scriptlet injection is skipped
+			// rather than throwing. It becomes available once the user enables
+			// "Allow User Scripts".
+			failed();
+			return;
+		}
 		chrome.userScripts
 			.execute({
 				target,
@@ -110,10 +117,13 @@ setInterval(() => {
 // whether it's available is not available syncly. assume it's available for the
 // 1 call before we can check
 globalThis.__ubo_canAsyncBlock = undefined;
+globalThis.__ubo_canBlock = undefined;
+globalThis.__ubo_installType = undefined;
 let getSelfPromise = chrome.management
 	.getSelf()
 	.then((info) => {
 		globalThis.__ubo_canAsyncBlock = info.installType === "admin";
+		globalThis.__ubo_installType = info.installType;
 	})
 	.catch(() => {});
 
@@ -126,16 +136,66 @@ function checkUserScripts() {
 	}
 }
 
+function tryEnableUserScripts() {
+	try {
+		return chrome.userScripts.configureWorld({ csp: "", messaging: true }).then(
+			() => true,
+			() => false
+		);
+	} catch {
+		return Promise.resolve(false);
+	}
+}
+
 globalThis.__ubo_preinit = async () => {
 	await getSelfPromise;
 
-	while (!checkUserScripts()) {
-		chrome.browserAction.setBadgeText({ text: "!" });
-		chrome.browserAction.setBadgeBackgroundColor({
-			color: "#FC0",
-		});
-		await new Promise((r) => setTimeout(r, 1000 * 5));
+	// Probe whether webRequestBlocking is actually granted. If the extension
+	// was sideloaded (drag-dropped CRX, or Load unpacked without the
+	// allowlist flag), Chrome does not grant it and every blocking listener
+	// would throw. The engine can still run in observe-only mode so the popup
+	// and logger work, but no requests can be cancelled.
+	if ( globalThis.__ubo_canBlock === undefined ) {
+		try {
+			const probe = () => {};
+			chrome.webRequest.onBeforeRequest.addListener(
+				probe,
+				{ urls: ["http://*/*"] },
+				["blocking"]
+			);
+			chrome.webRequest.onBeforeRequest.removeListener(probe);
+			globalThis.__ubo_canBlock = true;
+		} catch {
+			globalThis.__ubo_canBlock = false;
+		}
 	}
-	await chrome.userScripts.configureWorld({ csp: "", messaging: true });
-	globalThis.__ubo_hasUserScripts = true;
+
+	// Don't block startup forever on userScripts. Network and cosmetic
+	// filtering do not depend on it; only scriptlet injection does. Try
+	// a few times synchronously, then continue and keep retrying in the
+	// background so it picks up as soon as the user enables the toggle.
+	let waits = 0;
+	while ( !checkUserScripts() && waits < 6 ) {
+		chrome.browserAction.setBadgeText({ text: "!" });
+		chrome.browserAction.setBadgeBackgroundColor({ color: "#FC0" });
+		await new Promise((r) => setTimeout(r, 1000 * 5));
+		waits += 1;
+	}
+	if ( checkUserScripts() && await tryEnableUserScripts() ) {
+		globalThis.__ubo_hasUserScripts = true;
+		chrome.browserAction.setBadgeText({ text: "" });
+		return;
+	}
+
+	// Keep retrying in the background. The engine is already running; this
+	// only enables scriptlet injection retroactively.
+	const retryUserScripts = async () => {
+		if ( checkUserScripts() && await tryEnableUserScripts() ) {
+			globalThis.__ubo_hasUserScripts = true;
+			chrome.browserAction.setBadgeText({ text: "" });
+			return;
+		}
+		setTimeout(retryUserScripts, 1000 * 15);
+	};
+	setTimeout(retryUserScripts, 1000 * 15);
 };

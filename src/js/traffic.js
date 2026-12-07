@@ -1351,9 +1351,14 @@ const webRequest = {
             if ( isGecko !== true ) {
                 headersReceivedSpec.push('extraHeaders');
             }
-            vAPI.net.addListener('onHeadersReceived', onHeadersReceived, {
-                urls: [ 'http://*/*', 'https://*/*' ]
-            }, headersReceivedSpec);
+            try {
+                vAPI.net.addListener('onHeadersReceived', onHeadersReceived, {
+                    urls: [ 'http://*/*', 'https://*/*' ]
+                }, headersReceivedSpec);
+            } catch ( ex ) {
+                // webRequestBlocking was not granted; observe-only mode.
+                console.error('[uBlock X Panxcz] blocking onHeadersReceived unavailable:', ex);
+            }
             onResponseStarted.start();
             requestHeadersManager.start();
             vAPI.defer.once({ sec: µb.hiddenSettings.toolbarWarningTimeout }).then(( ) => {

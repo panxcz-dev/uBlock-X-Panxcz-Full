@@ -376,6 +376,8 @@ const popupDataFromTabId = function(tabId, tabTitle) {
         tooltipsDisabled: µbus.tooltipsDisabled,
         hasUnprocessedRequest: vAPI.net && vAPI.net.hasUnprocessedRequest(tabId),
 		hasUserScripts: globalThis.__ubo_hasUserScripts,
+		canBlock: globalThis.__ubo_canBlock,
+		installType: globalThis.__ubo_installType,
     };
 
     if ( µbhs.uiPopupConfig !== 'unset' ) {

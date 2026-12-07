@@ -680,6 +680,9 @@ const renderPopup = function() {
     dom.cl.toggle(dom.body, 'needUserScripts',
         popupData.hasUserScripts !== true
     );
+    dom.cl.toggle(dom.body, 'needBlocking',
+        popupData.canBlock === false
+    );
 
     dom.cl.toggle(dom.html, 'colorBlind', popupData.colorBlindFriendly === true);
 

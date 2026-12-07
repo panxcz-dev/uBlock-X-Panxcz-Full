@@ -264,6 +264,17 @@ body.needSave #revertRules {
 body.needUserScripts #userScriptsWarning {
     display: flex;
     }
+#blockingDisabledWarning {
+    align-items: center;
+    background-color: #f00;
+    color: #fff;
+    display: none;
+    font-size: var(--font-size-smaller);
+    padding: var(--popup-gap-thin);
+    }
+body.needBlocking #blockingDisabledWarning {
+    display: flex;
+    }
 
 #moreOrLess {
     column-gap: 0;

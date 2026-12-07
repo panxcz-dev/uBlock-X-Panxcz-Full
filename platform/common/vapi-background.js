@@ -1218,18 +1218,34 @@ vAPI.Net = class {
         this.listenerMap = new WeakMap();
         this.suspendDepth = 0;
         this.unprocessedTabs = new Map();
+        this.canBlock = true;
 
-        browser.webRequest.onBeforeRequest.addListener(
-            details => {
-                this.normalizeDetails(details);
-                if ( this.suspendDepth !== 0 && details.tabId >= 0 ) {
-                    return this.suspendOneRequest(details);
-                }
-                return this.onBeforeSuspendableRequest(details);
-            },
-            this.denormalizeFilters({ urls: [ 'http://*/*', 'https://*/*' ] }),
-            [ 'blocking' ]
-        );
+        const onBeforeRequestListener = details => {
+            this.normalizeDetails(details);
+            if ( this.suspendDepth !== 0 && details.tabId >= 0 ) {
+                return this.suspendOneRequest(details);
+            }
+            return this.onBeforeSuspendableRequest(details);
+        };
+
+        const filters = this.denormalizeFilters({
+            urls: [ 'http://*/*', 'https://*/*' ]
+        });
+
+        try {
+            browser.webRequest.onBeforeRequest.addListener(
+                onBeforeRequestListener, filters, [ 'blocking' ]
+            );
+        } catch {
+            // webRequestBlocking was not granted (sideloaded install). Fall
+            // back to observe-only so the engine still starts and can report
+            // its status instead of dying silently.
+            this.canBlock = false;
+            globalThis.__ubo_canBlock = false;
+            browser.webRequest.onBeforeRequest.addListener(
+                onBeforeRequestListener, filters
+            );
+        }
 
         vAPI.setDefaultIcon('-loading', '');
     }
