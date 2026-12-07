@@ -94,6 +94,21 @@ jobs:
           jq -e '.manifest_version == 3' "$manifest" > /dev/null
           jq -e '.permissions | index("webRequestBlocking")' "$manifest" > /dev/null
 
+          # declarativeNetRequest fallback: declared, disabled by default, and
+          # the ruleset files must actually be inside the package.
+          jq -e '.permissions | index("declarativeNetRequest")' "$manifest" > /dev/null
+          count="$(jq -r '.declarative_net_request.rule_resources | length' "$manifest")"
+          test "$count" -ge 1
+          jq -e '.declarative_net_request.rule_resources
+                 | all(.enabled == false)' "$manifest" > /dev/null
+          rules=0
+          while read -r path; do
+            test -f "${DIST_DIR}/${path}"
+            rules="$((rules + $(jq length "${DIST_DIR}/${path}")))"
+          done < <(jq -r '.declarative_net_request.rule_resources[].path' "$manifest")
+          echo "DNR fallback: ${count} rulesets, ${rules} static rules"
+          test "$rules" -gt 1000
+
       - name: Check signing key
         id: key
         env:
@@ -250,9 +265,17 @@ jobs:
               echo
               echo "### Install"
               echo
-              echo "Chromium grants \`webRequestBlocking\` to MV3 extensions only when"
+              echo "\`webRequestBlocking\` is granted to MV3 extensions only when"
               echo "installed by enterprise policy or launched with"
               echo "\`--allowlisted-extension-id=<id>\`."
+              echo
+              echo "**Drag-and-drop the CRX onto \`chrome://extensions\` and it still"
+              echo "blocks ads/trackers**: this release bundles a declarativeNetRequest"
+              echo "fallback (~19k static rules from the default lists) that turns on"
+              echo "automatically when \`webRequestBlocking\` is unavailable."
+              echo
+              echo "For full filtering (dynamic rules, scriptlets, cosmetic filters)"
+              echo "install via policy."
               echo
               echo "Policy (Linux):"
               echo
