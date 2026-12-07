@@ -21,6 +21,7 @@ with open(manifest_out_file) as f:
     manifest_out = json.load(f)
 
 manifest_out['version'] = version
+manifest_out['version_name'] = f'uBlock X Panxcz {version}'
 
 # Development build? If so, modify name accordingly.
 match = re.search(r'^\d+\.\d+\.\d+\.\d+$', version)

@@ -1,6 +1,6 @@
 {
   "extName": {
-    "message": "uBlock Origin",
+    "message": "uBlock X Panxcz",
     "description": "extension name."
   },
   "extShortDesc": {
@@ -8,8 +8,8 @@
     "description": "this will be in the Chrome web store: must be 132 characters or less"
   },
   "dashboardName": {
-    "message": "uBlock₀ — کنٹرول پینل",
-    "description": "English: uBlock₀ — Dashboard"
+    "message": "uBlock X Panxcz — کنٹرول پینل",
+    "description": "English: uBlock X Panxcz — Dashboard"
   },
   "dashboardUnsavedWarning": {
     "message": "! خبردار! آپ نے محفوظ نہیں کیا!",
@@ -48,7 +48,7 @@
     "description": "appears as tab name in dashboard"
   },
   "statsPageName": {
-    "message": "uBlock₀ — ریکارڈ",
+    "message": "uBlock X Panxcz — ریکارڈ",
     "description": "Title for the logger window"
   },
   "aboutPageName": {
@@ -60,7 +60,7 @@
     "description": "appears as tab name in dashboard"
   },
   "assetViewerPageName": {
-    "message": "uBlock₀ — اثاثے",
+    "message": "uBlock X Panxcz — اثاثے",
     "description": "Title for the asset viewer page"
   },
   "advancedSettingsPageName": {
@@ -69,7 +69,7 @@
   },
   "popupPowerSwitchInfo": {
     "message": "کلک: uBlock اس سائٹ کے لیے فعال/ غیرفعال کریں.\n\nکنٹرول + کلک: uBlock صرف اس صفحہ پر غیرفعال کریں.",
-    "description": "English: Click: disable/enable uBlock₀ for this site.\n\nCtrl+click: disable uBlock₀ only on this page."
+    "description": "English: Click: disable/enable uBlock X Panxcz for this site.\n\nCtrl+click: disable uBlock X Panxcz only on this page."
   },
   "popupPowerSwitchInfo1": {
     "message": "کلک کر کے uBlock اس سائٹ کے لیے غیرفعال کریں.\n\nکنٹرول + کلک: uBlock صرف اس صفحے کے لیے غیرفعال کریں.",
@@ -449,7 +449,7 @@
   },
   "3pIgnoreGenericCosmeticFilters": {
     "message": "عام کاسمیٹک فلٹرز کو نظر انداز کریں",
-    "description": "This will cause uBO to ignore all generic cosmetic filters."
+    "description": "This will cause uBlock X Panxcz to ignore all generic cosmetic filters."
   },
   "3pIgnoreGenericCosmeticFiltersInfo": {
     "message": "عام کاسمیٹک فلٹرز وہ کاسمیٹک فلٹرز ہیں جو تمام ویب سائٹس پر لاگو ہونے کے لیے ہیں۔ اس آپشن کو فعال کرنے سے عام کاسمیٹک فلٹرز کو ہینڈل کرنے کے نتیجے میں ویب صفحات پر شامل میموری اور سی پی یو کے بوجھ کو ختم کر دیا جائے گا۔\n\nکم طاقت والے آلات پر اس آپشن کو فعال کرنے کی سفارش کی جاتی ہے۔",
@@ -628,7 +628,7 @@
     "description": "English: a sort option for list of rules."
   },
   "whitelistPrompt": {
-    "message": "قابل اعتماد سائٹ کی ہدایات بتاتی ہیں کہ کن ویب صفحات پر uBlock Origin کو غیر فعال کیا جانا چاہیے۔ ایک اندراج فی لائن۔",
+    "message": "قابل اعتماد سائٹ کی ہدایات بتاتی ہیں کہ کن ویب صفحات پر uBlock X Panxcz کو غیر فعال کیا جانا چاہیے۔ ایک اندراج فی لائن۔",
     "description": "A concise description of the 'Trusted sites' pane."
   },
   "whitelistImport": {
@@ -688,7 +688,7 @@
     "description": "Tooltip for the popup panel button in the logger page"
   },
   "loggerInfoTip": {
-    "message": "uBlock Origin وکی: لاگر",
+    "message": "uBlock X Panxcz وکی: لاگر",
     "description": "Tooltip for the top-right info label in the logger page"
   },
   "loggerClearTip": {
@@ -721,7 +721,7 @@
   },
   "loggerRowFiltererBuiltinEventful": {
     "message": "eventful",
-    "description": "A keyword in the built-in row filtering expression: all items corresponding to uBO doing something (blocked, allowed, redirected, etc.)"
+    "description": "A keyword in the built-in row filtering expression: all items corresponding to uBlock X Panxcz doing something (blocked, allowed, redirected, etc.)"
   },
   "loggerRowFiltererBuiltinBlocked": {
     "message": "روکے ہوئے",
@@ -912,7 +912,7 @@
     "description": "Header of 'Documentation' section in Support pane"
   },
   "supportS1P1": {
-    "message": "uBlock Origin کی تمام خصوصیات کے بارے میں جاننے کے لیے <code>uBlock/wiki</code> پر دستاویزات پڑھیں۔",
+    "message": "uBlock X Panxcz کی تمام خصوصیات کے بارے میں جاننے کے لیے <code>uBlock/wiki</code> پر دستاویزات پڑھیں۔",
     "description": "First paragraph of 'Documentation' section in Support pane"
   },
   "supportS2H": {
@@ -932,7 +932,7 @@
     "description": "First paragraph of 'Filter issues' section in Support pane"
   },
   "supportS3P2": {
-    "message": "<b>اہم:</b> uBlock Origin کے ساتھ دیگر اسی طرح کے مقاصد کے بلاکرز استعمال کرنے سے گریز کریں، کیونکہ اس سے مخصوص ویب سائٹس پر فلٹر کے مسائل پیدا ہو سکتے ہیں۔",
+    "message": "<b>اہم:</b> uBlock X Panxcz کے ساتھ دیگر اسی طرح کے مقاصد کے بلاکرز استعمال کرنے سے گریز کریں، کیونکہ اس سے مخصوص ویب سائٹس پر فلٹر کے مسائل پیدا ہو سکتے ہیں۔",
     "description": "Second paragraph of 'Filter issues' section in Support pane"
   },
   "supportS3P3": {
@@ -944,7 +944,7 @@
     "description": "Header of 'Bug report' section in Support pane"
   },
   "supportS4P1": {
-    "message": "خود uBlock Origin کے ساتھ مسائل کو <span data-url=\"https://github.com/uBlockOrigin/uBlock-issues/issues?q=is%3Aissue\"><code>uBlockOrigin/uBlock-issue</code> ایشو ٹریکر</span> کو رپورٹ کریں۔ <u>GitHub اکاؤنٹ درکار ہے۔</u>",
+    "message": "خود uBlock X Panxcz کے ساتھ مسائل کو <span data-url=\"https://github.com/uBlockOrigin/uBlock-issues/issues?q=is%3Aissue\"><code>uBlockOrigin/uBlock-issue</code> ایشو ٹریکر</span> کو رپورٹ کریں۔ <u>GitHub اکاؤنٹ درکار ہے۔</u>",
     "description": "First paragraph of 'Bug report' section in Support pane"
   },
   "supportS5H": {
@@ -992,7 +992,7 @@
     "description": "An entry in the widget used to select the type of issue"
   },
   "supportS6Select1Option3": {
-    "message": "uBlock Origin کا پتہ لگاتا ہے",
+    "message": "uBlock X Panxcz کا پتہ لگاتا ہے",
     "description": "An entry in the widget used to select the type of issue"
   },
   "supportS6Select1Option4": {
@@ -1000,7 +1000,7 @@
     "description": "An entry in the widget used to select the type of issue"
   },
   "supportS6Select1Option5": {
-    "message": "جب uBlock Origin فعال ہو تو خرابی پیدا کرتا ہے",
+    "message": "جب uBlock X Panxcz فعال ہو تو خرابی پیدا کرتا ہے",
     "description": "An entry in the widget used to select the type of issue"
   },
   "supportS6Select1Option6": {
@@ -1041,14 +1041,14 @@
   },
   "aboutFilterLists": {
     "message": "فلٹر لسٹیں",
-    "description": "Link text to uBO's own filter lists repo"
+    "description": "Link text to uBlock X Panxcz's own filter lists repo"
   },
   "aboutDependencies": {
     "message": "خارجی انحصارات (GPLv3-مطابق):",
     "description": "Shown in the About pane"
   },
   "aboutCDNs": {
-    "message": "uBO کی اپنی فلٹر لسٹیں درج ذیل <a href=\"https://wikipedia.org/wiki/Content_delivery_network\">CDNs</a> پر مفت میزبانی کرتی ہیں:",
+    "message": "uBlock X Panxcz کی اپنی فلٹر لسٹیں درج ذیل <a href=\"https://wikipedia.org/wiki/Content_delivery_network\">CDNs</a> پر مفت میزبانی کرتی ہیں:",
     "description": "Shown in the About pane"
   },
   "aboutCDNsInfo": {
@@ -1072,7 +1072,7 @@
     "description": "English: Reset to default settings..."
   },
   "aboutRestoreDataConfirm": {
-    "message": "آپ کی تمام ترتیبات {{time}} کو بیک اپ کیے گئے ڈیٹا کا استعمال کرتے ہوئے تبدیل کر دی جائیں گی، اور uBlock₀ دوبارہ شروع ہو جائے گا۔\n\nکیا بیک اپ ڈیٹا کا استعمال کرتے ہوئے تمام موجودہ ترتیبات کو تبدیل کیا جائے؟",
+    "message": "آپ کی تمام ترتیبات {{time}} کو بیک اپ کیے گئے ڈیٹا کا استعمال کرتے ہوئے تبدیل کر دی جائیں گی، اور uBlock X Panxcz دوبارہ شروع ہو جائے گا۔\n\nکیا بیک اپ ڈیٹا کا استعمال کرتے ہوئے تمام موجودہ ترتیبات کو تبدیل کیا جائے؟",
     "description": "Message asking user to confirm restore"
   },
   "aboutRestoreDataError": {
@@ -1080,7 +1080,7 @@
     "description": "Message to display when an error occurred during restore"
   },
   "aboutResetDataConfirm": {
-    "message": "آپ کی تمام ترتیبات ہٹا دی جائیں گی، اور uBlock₀ دوبارہ شروع ہو جائے گا۔\n\nکیا uBlock₀ کو فیکٹری ترتیبات پر ری سیٹ کیا جائے؟",
+    "message": "آپ کی تمام ترتیبات ہٹا دی جائیں گی، اور uBlock X Panxcz دوبارہ شروع ہو جائے گا۔\n\nکیا uBlock X Panxcz کو فیکٹری ترتیبات پر ری سیٹ کیا جائے؟",
     "description": "Message asking user to confirm reset"
   },
   "errorCantConnectTo": {
@@ -1125,14 +1125,14 @@
   },
   "fennecMenuItemBlockingOff": {
     "message": "بند",
-    "description": "Firefox-specific: appears as 'uBlock₀ (off)'"
+    "description": "Firefox-specific: appears as 'uBlock X Panxcz (off)'"
   },
   "docblockedTitle": {
     "message": "صفحہ مسدود ہے",
     "description": "Used as a title for the document-blocked page"
   },
   "docblockedPrompt1": {
-    "message": "uBlock Origin نے درج ذیل صفحہ کو لوڈ ہونے سے روک دیا ہے:",
+    "message": "uBlock X Panxcz نے درج ذیل صفحہ کو لوڈ ہونے سے روک دیا ہے:",
     "description": "Used in the strict-blocking page"
   },
   "docblockedPrompt2": {

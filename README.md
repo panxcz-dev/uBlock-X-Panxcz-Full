@@ -2,8 +2,28 @@
 <sub>
 <img src="https://github.com/gorhill/uBlock/blob/master/src/img/ublock.svg" height="38" width="38">
 </sub>
-uBlock Origin (uBO) MV3 Port
+uBlock X Panxcz — Full MV3 Port
 </h1>
+
+***
+
+> **uBlock X Panxcz** is an **unofficial fork** of the full uBlock Origin engine,
+> packaged for Manifest V3 using the `webRequestBlocking` policy/allowlist
+> approach pioneered by [r58Playz/uBlock-mv3](https://github.com/r58Playz/uBlock-mv3).
+> It is not affiliated with, endorsed by, or supported by Raymond Hill, the
+> uBlock Origin project, or r58Playz.
+>
+> Original work Copyright (C) Raymond Hill and contributors, GPLv3.
+> MV3 port work Copyright (C) the r58Playz/uBlock-mv3 contributors, GPLv3.
+> Fork changes Copyright (C) Panxcz, GPLv3.
+>
+> See [`NOTICE.md`](NOTICE.md) and [`FORK-CHANGES.md`](FORK-CHANGES.md).
+>
+> **Installation requirement:** Chrome only grants `webRequestBlocking` to MV3
+> extensions installed by enterprise policy, or when Chrome is launched with
+> `--allowlisted-extension-id=<extension-id>`. Normal "Load unpacked" installs
+> will load the extension but network filtering will not work. See
+> [Installation](#installation).
 
 ***
 
@@ -47,79 +67,60 @@ Ads, "unintrusive" or not, are just the visible portion of the privacy-invading 
 
 ## Installation
 
-Chrome 138 or newer is required. To install, add
-`"blockddmmcjpfkbhanlgegpmjpfpfjka;https://ublock.r58playz.dev/update.xml"` to Chrome's
-`ExtensionInstallForcelist` policy, or install manually and use the
-`--allowlisted-extension-id=blockddmmcjpfkbhanlgegpmjpfpfjka` flag. This varies across operating systems and is
-heavily restricted on Windows and macOS. The flag must be present on every launch. Unlike a policy install, the flag-based install does
-not allow blocking handlers to return promises while uBO starts.
+This fork keeps the full uBlock Origin engine and runs it in a Manifest V3
+service worker. Chromium only grants the required `webRequestBlocking`
+permission to MV3 extensions that are installed by enterprise policy or loaded
+while the browser is launched with `--allowlisted-extension-id=<extension-id>`.
 
-### Linux
+A normal "Load unpacked" install is **not** enough for network blocking.
 
-None of the restrictions described below exist on Linux, on either Chrome or Chromium.
+### Option 1: build and load unpacked with the allowlist flag
 
-1. Create `/etc/opt/chrome/policies/managed/policy.json`, or `/etc/chromium/policies/managed/policy.json` depending on your install.
-2. Write `{ "ExtensionInstallForcelist": ["blockddmmcjpfkbhanlgegpmjpfpfjka;https://ublock.r58playz.dev/update.xml"] }` into the file.
-3. Restart the browser, then enable `Allow User Scripts` in the extension's details page.
+```sh
+git submodule update --init --recursive
+make chromium
+```
 
-For a signed CRX built from this checkout and tested entirely from local files,
-see [local policy testing](docs/local-policy-test.md).
+1. Open `chrome://extensions` and enable **Developer mode**.
+2. Click **Load unpacked** and select `dist/build/uBlock0.chromium`.
+3. Copy the extension ID shown on the extension card.
+4. Quit Chrome completely, then launch it with:
+
+   ```sh
+   google-chrome --allowlisted-extension-id=<extension-id>
+   ```
+
+   On Chromium use `chromium`; on Brave use `brave-browser`.
+   The flag must be present on every launch.
+5. Open the extension details page and enable **Allow User Scripts**.
+
+### Option 2: local policy install (Linux)
+
+The repository includes a local policy packer that builds the extension,
+generates a signing key, signs a CRX, and writes an `ExtensionInstallForcelist`
+policy:
+
+```sh
+python3 tools/pack-local-policy.py
+sudo install -Dm644 dist/local-policy/policy.json /etc/chromium/policies/managed/ubo-local.json
+```
+
+Then restart Chromium and enable **Allow User Scripts**. See
+[`docs/local-policy-test.md`](docs/local-policy-test.md) for details.
 
 ### Windows and macOS
 
-Chrome refuses to force-install an extension from a non-Web-Store update URL unless the device has a management
-authority it considers trustworthy. Merely writing the policy locally via platform policy locations like regedit or
-plists does **not** establish that trust. Chrome shows the effective entry as `[BLOCKED]...` in `chrome://policy`.
+Chrome refuses to force-install an extension from a non-Web-Store update URL
+unless the device has a management authority it considers trustworthy. Use the
+launch-flag method above, or deploy the policy through an MDM / Chrome
+Enterprise. On branded Google Chrome the extension ID may also need to be added
+to the machine-level `ExtensionInstallAllowlist` policy.
 
-#### Option 1: give the device a trusted management authority
+### Android
 
-This is the only way to get a full policy install, including promise-returning `webRequestBlocking` handlers.
-
-- **Windows Pro or higher**: join the device to Microsoft Entra ID (*Settings → Accounts → Access work or school →
-  Join this device to Microsoft Entra ID*), join an Active Directory domain, or enroll the device in an MDM.
-- **macOS**: enroll the Mac in an MDM, or bind it to a directory server, meaning an Open Directory node under
-  `/LDAPv3` or `/Active Directory`.
-- **Either platform**: enroll the browser in Chrome Enterprise Core and set the forcelist entry in the Google Admin
-  console. No local registry or plist entry is needed in this case.
-
-If the device is managed through a domain or MDM, deploy the policy through that management system. A locally applied
-machine policy can also be used after Chrome recognises the device as managed:
-
-- Windows: in regedit, create the key `HKEY_LOCAL_MACHINE\Software\Policies\Google\Chrome\ExtensionInstallForcelist`,
-  add a string value named `1` (or the next free number), and set it to
-  `blockddmmcjpfkbhanlgegpmjpfpfjka;https://ublock.r58playz.dev/update.xml`.
-- macOS: add `ExtensionInstallForcelist`, as an array containing
-  `blockddmmcjpfkbhanlgegpmjpfpfjka;https://ublock.r58playz.dev/update.xml`, to
-  `/Library/Managed Preferences/com.google.Chrome.plist`.
-
-Then restart the browser and enable `Allow User Scripts` in the extension's details page. If `chrome://policy` still
-shows the value with a `[BLOCKED]` prefix, the device is not being recognised as managed.
-
-#### Option 2: manual install plus a launch flag
-
-This works on any unmanaged Windows or macOS machine, but the extension ends up installed as an ordinary extension
-rather than by policy. **Promise-returning `webRequestBlocking` handlers are therefore unavailable.** While uBO starts,
-subresource requests are temporarily cancelled and affected tabs may be reloaded instead of requests being held until
-the filtering engine is ready.
-
-On branded Google Chrome, the packaged CRX must also be added to the machine-level `ExtensionInstallAllowlist` policy
-so Chrome does not disable it after installation. This is not needed for unbranded Chromium. The allowlist does not
-install the extension or replace the launch flag.
-
-1. Download the CRX from <https://ublock.r58playz.dev/>.
-2. Remove any `ExtensionInstallForcelist` entry for this extension.
-3. Add `blockddmmcjpfkbhanlgegpmjpfpfjka` to the machine-level `ExtensionInstallAllowlist` policy:
-   - Windows: in regedit, create `HKEY_LOCAL_MACHINE\Software\Policies\Google\Chrome\ExtensionInstallAllowlist`, add a string value named `1` (or the next free number), and set it to the extension ID.
-   - macOS: add `ExtensionInstallAllowlist`, as an array containing only the extension ID, to `/Library/Managed Preferences/com.google.Chrome.plist`.
-4. Completely quit Chrome, including background processes, restart it, and verify the allowlist in `chrome://policy`.
-5. Launch Chrome with `--allowlisted-extension-id=blockddmmcjpfkbhanlgegpmjpfpfjka`. Chrome will show an unsupported
-   command-line flag warning; do not suppress it with `--test-type`, which changes other browser behaviour.
-6. Open `chrome://extensions`, enable `Developer mode`, then drag the CRX onto the page and approve the installation.
-7. Enable `Allow User Scripts` in the extension's details page. Wait for the `!` badge to clear; reload the extension
-   if it does not.
-
-The flag is what makes Chromium grant the MV3 `webRequestBlocking` permission to this extension. Chrome must be
-started with it every time.
+Chrome for Android does not support extensions. Use a browser that supports full
+Manifest V2 extensions (for example Kiwi Browser, Lemur Browser, or Mises
+Browser), or use the pure-MV3 Lite-based `uBlock-X-Panxcz` fork instead.
 
 ## How It Works
 

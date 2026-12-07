@@ -1,8 +1,8 @@
 {
-  "author": "Raymond Hill & contributors",
+  "author": "Raymond Hill & contributors; unofficial fork maintained by Panxcz",
   "background": {
     "service_worker": "js/background.sw.js",
-	"type": "module"
+    "type": "module"
   },
   "action": {
     "default_icon": {
@@ -10,7 +10,7 @@
       "32": "img/icon_32.png",
       "64": "img/icon_64.png"
     },
-    "default_title": "uBlock Origin",
+    "default_title": "uBlock X Panxcz",
     "default_popup": "popup-fenix.html"
   },
   "commands": {
@@ -93,7 +93,7 @@
   "incognito": "split",
   "manifest_version": 3,
   "minimum_chrome_version": "138",
-  "name": "uBlock Origin",
+  "name": "uBlock X Panxcz",
   "options_ui": {
     "page": "dashboard.html",
     "open_in_tab": true
@@ -111,20 +111,26 @@
     "offscreen",
     "scripting",
     "userScripts",
-	"publicSuffix"
+    "publicSuffix"
   ],
   "host_permissions": [
     "<all_urls>"
   ],
-  "short_name": "uBlock₀",
+  "short_name": "uBlock X Panxcz",
   "storage": {
     "managed_schema": "managed_storage.json"
   },
   "version": "1.15.11.0",
   "web_accessible_resources": [
     {
-      "resources": ["/web_accessible_resources/*"],
-	  "matches": ["http://*/*", "https://*/*"]
+      "resources": [
+        "/web_accessible_resources/*"
+      ],
+      "matches": [
+        "http://*/*",
+        "https://*/*"
+      ]
     }
-  ]
+  ],
+  "version_name": "uBlock X Panxcz 1.15.11.0"
 }
