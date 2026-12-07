@@ -253,9 +253,11 @@ jobs:
             echo
             echo "- \`${CRX_STEM}.zip\` — unpacked extension, load with \"Load unpacked\"."
             if [ -n "${{ steps.extid.outputs.id }}" ]; then
-              echo "- \`${CRX_STEM}.crx\` — signed CRX3 package (policy install only)."
+              echo "- \`${CRX_STEM}.crx\` — signed CRX3 package."
               echo "- \`update.xml\` — Chrome update manifest."
               echo "- \`ExtensionInstallForcelist.json\` — policy snippet."
+              echo "- \`install-policy.sh\` — one-command Linux/macOS admin install."
+              echo "- \`install-policy-windows.ps1\` — one-command Windows admin install."
               echo
               echo "### Extension ID"
               echo
@@ -274,16 +276,35 @@ jobs:
               echo "fallback (~19k static rules from the default lists) that turns on"
               echo "automatically when \`webRequestBlocking\` is unavailable."
               echo
-              echo "For full filtering (dynamic rules, scriptlets, cosmetic filters)"
-              echo "install via policy."
+              echo "### Full engine (recommended): admin install via policy"
               echo
-              echo "Policy (Linux):"
+              echo "The browser installs the CRX itself as an admin install, so"
+              echo "\`webRequestBlocking\` is granted and the full uBlock Origin engine"
+              echo "runs (dynamic rules, scriptlets, cosmetic filtering)."
+              echo
+              echo "Linux/macOS:"
+              echo
+              echo '```sh'
+              echo "sudo bash install-policy.sh        # auto-detects Chrome/Chromium/Edge/Brave"
+              echo "```"
+              echo
+              echo "Windows (elevated PowerShell):"
+              echo
+              echo '```powershell'
+              echo ".\install-policy-windows.ps1"
+              echo '```'
+              echo
+              echo "Manual policy (Linux):"
               echo
               echo '```sh'
               echo "sudo install -Dm644 ExtensionInstallForcelist.json /etc/chromium/policies/managed/ubo-panxcz.json"
               echo '```'
               echo
-              echo "Or launch with:"
+              echo "After install: fully quit and reopen the browser, check"
+              echo "\`chrome://policy\` for \`ExtensionInstallForcelist\`, then enable"
+              echo "**Allow User Scripts** in the extension details page."
+              echo
+              echo "Or launch without policy:"
               echo
               echo '```sh'
               echo "google-chrome --allowlisted-extension-id=${{ steps.extid.outputs.id }}"
@@ -317,6 +338,8 @@ jobs:
             dist/build/ExtensionInstallForcelist.json
             dist/build/SHA256SUMS.txt
             dist/build/RELEASE.md
+            dist/build/install-policy.sh
+            dist/build/install-policy-windows.ps1
           if-no-files-found: warn
 
       - name: Publish release
@@ -333,6 +356,13 @@ jobs:
             fi
           done
           assets+=(dist/build/SHA256SUMS.txt)
+          # Policy installers so the CRX is installed as admin (full engine).
+          for f in install-policy.sh install-policy-windows.ps1; do
+            if [ -f "scripts/$f" ]; then
+              cp "scripts/$f" "dist/build/$f"
+              assets+=("dist/build/$f")
+            fi
+          done
 
           if gh release view "$tag" > /dev/null 2>&1; then
             gh release upload "$tag" "${assets[@]}" --clobber

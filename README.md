@@ -97,8 +97,32 @@ make chromium
 ### Option 2: signed CRX release
 
 Every release published by [`.github/workflows/build-crx.yml`](.github/workflows/build-crx.yml)
-contains a signed `uBlock-X-Panxcz.crx`, `update.xml`, a ready-to-install
-`ExtensionInstallForcelist.json`, and the unpacked ZIP.
+contains a signed `uBlock-X-Panxcz.crx`, `update.xml`, ready-to-install
+policy files, one-command installers, and the unpacked ZIP.
+
+**One command (Linux/macOS), installs as admin so the full engine runs:**
+
+```sh
+gh release download --repo panxcz-dev/uBlock-X-Panxcz-Full \
+  --pattern install-policy.sh --clobber
+sudo bash install-policy.sh
+```
+
+**Windows (elevated PowerShell):**
+
+```powershell
+gh release download --repo panxcz-dev/uBlock-X-Panxcz-Full `
+  --pattern install-policy-windows.ps1 --clobber
+.\install-policy-windows.ps1
+```
+
+The installer writes `ExtensionInstallForcelist` for the detected browser
+(Chrome, Chromium, Edge, Brave). Chrome then downloads the CRX from the
+release `update.xml` and installs it as `installType: "admin"`, which is what
+grants `webRequestBlocking`. Fully quit and reopen the browser, verify
+`chrome://policy`, then enable **Allow User Scripts**.
+
+Manual policy install instead:
 
 ```sh
 gh release download --repo panxcz-dev/uBlock-X-Panxcz-Full \
@@ -107,8 +131,7 @@ sudo install -Dm644 ExtensionInstallForcelist.json \
   /etc/chromium/policies/managed/ubo-panxcz.json
 ```
 
-On Google Chrome use `/etc/opt/chrome/policies/managed/`. Then restart the
-browser and enable **Allow User Scripts**.
+On Google Chrome use `/etc/opt/chrome/policies/managed/`.
 
 The CRX gets its stable extension ID from the repository secret
 `CRX3_PRIVATE_KEY`. See [`docs/build-crx-ci.md`](docs/build-crx-ci.md) for how
@@ -119,8 +142,8 @@ to generate the key, configure the workflow and derive the ID.
 > extension automatically enables a `declarativeNetRequest` fallback built from
 > the default filter lists (see [`docs/build-crx-ci.md`](docs/build-crx-ci.md)).
 > Network ads and trackers are blocked, but dynamic rules, scriptlets and
-> cosmetic filtering need the policy install. A ready-to-use policy file is in
-> [`docs/policy/ExtensionInstallForcelist.json`](docs/policy/ExtensionInstallForcelist.json).
+> cosmetic filtering need the policy install. Use `install-policy.sh` /
+> `install-policy-windows.ps1` for the full engine.
 
 ### Option 3: local policy install (Linux)
 

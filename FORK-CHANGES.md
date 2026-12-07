@@ -82,6 +82,12 @@ filtering. Since 1.76.6 the extension detects this and enables a
 sideloaded CRX still blocks common ads and trackers. Full filtering (dynamic
 rules, scriptlets, cosmetic filters) still requires one of the installs above.
 
+The `scripts/install-policy.sh` (Linux/macOS) and
+`scripts/install-policy-windows.ps1` (Windows) helpers register the
+`ExtensionInstallForcelist` policy for the detected browser, so the browser
+installs the CRX as `installType: "admin"` and the full engine runs. Both are
+shipped as release assets.
+
 ## Known limitations
 
 - Chrome stable does not allow this install method for ordinary consumer
