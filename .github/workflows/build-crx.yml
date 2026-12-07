@@ -286,7 +286,7 @@ jobs:
               echo
               echo '```sh'
               echo "sudo bash install-policy.sh        # auto-detects Chrome/Chromium/Edge/Brave"
-              echo "```"
+              echo '```'
               echo
               echo "Windows (elevated PowerShell):"
               echo
